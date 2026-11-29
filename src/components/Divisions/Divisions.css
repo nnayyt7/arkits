@@ -1,0 +1,102 @@
+.div {
+  position: relative;
+  padding-block: clamp(90px, 12vw, 170px) clamp(60px, 7vw, 100px);
+  background: var(--ivory);
+}
+
+.div__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.div__title {
+  font-size: clamp(60px, 8.4vw, 136px);
+  color: var(--olive);
+}
+
+.div__head p {
+  max-width: 32ch;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.div__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--walnut);
+}
+
+.div__item {
+  border-bottom: 1.5px solid var(--walnut);
+  transition: background 0.5s var(--ease);
+}
+
+.div__item.is-open {
+  background: var(--walnut);
+  color: var(--ivory);
+}
+
+.div__row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(14px, 2vw, 22px) clamp(8px, 2vw, 28px);
+  text-align: left;
+}
+
+.div__name {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5.4vw, 84px);
+  line-height: 1.05;
+  transition: transform 0.6s var(--ease), color 0.4s;
+}
+
+.div__row:hover .div__name {
+  transform: translateX(14px);
+}
+
+.div__item:not(.is-open) .div__row:hover .div__name {
+  color: var(--terracotta);
+}
+
+.div__short {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  opacity: 0.7;
+}
+
+.div__icon {
+  margin-left: auto;
+  width: clamp(36px, 4vw, 56px);
+  flex-shrink: 0;
+}
+
+.div__body {
+  overflow: hidden;
+}
+
+.div__text {
+  display: grid;
+  gap: 14px;
+  padding: 0 clamp(8px, 2vw, 28px) clamp(24px, 3vw, 40px);
+  max-width: 760px;
+  margin-left: auto;
+  font-size: clamp(14.5px, 1.2vw, 17px);
+  line-height: 1.8;
+  color: var(--ivory-deep);
+}
+
+@media (max-width: 640px) {
+  .div__text {
+    margin-left: 0;
+  }
+}

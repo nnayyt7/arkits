@@ -1,0 +1,122 @@
+.gtk {
+  position: relative;
+  padding-block: clamp(100px, 14vw, 200px);
+  background: var(--walnut);
+  color: var(--ivory);
+  overflow: hidden;
+}
+
+.gtk__ornament {
+  position: absolute;
+  width: clamp(260px, 34vw, 520px);
+  right: -8%;
+  top: 4%;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.gtk__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+}
+
+.gtk__head {
+  display: grid;
+  gap: 28px;
+}
+
+.gtk__title {
+  font-size: clamp(64px, 8.4vw, 140px);
+  color: var(--ivory);
+}
+
+
+.gtk__photo {
+  overflow: hidden;
+  border-radius: 200px 200px 24px 24px;
+  aspect-ratio: 3 / 4;
+  max-width: 320px;
+}
+
+.gtk__photo img {
+  width: 100%;
+  height: 124%;
+  object-fit: cover;
+  margin-top: -12%;
+}
+
+.gtk__block {
+  padding: clamp(24px, 2.6vw, 36px);
+  border-radius: 28px;
+  background: var(--ivory);
+  color: var(--walnut);
+  margin-top: 120px;
+}
+
+.gtk__block--dark {
+  background: var(--olive);
+  color: var(--ivory);
+  margin-top: 260px;
+}
+
+.gtk__block h3 {
+  font-size: clamp(30px, 2.8vw, 44px);
+  line-height: 1;
+  margin-bottom: 18px;
+  color: var(--terracotta);
+}
+
+.gtk__block--dark h3 {
+  color: var(--ivory);
+}
+
+.gtk__block h3 span {
+  display: block;
+  color: var(--ivory-deep);
+  font-size: 0.7em;
+  margin-top: 6px;
+}
+
+.gtk__block p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+@media (max-width: 960px) {
+  .gtk__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gtk__head {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .gtk__photo {
+    width: 200px;
+  }
+  .gtk__block,
+  .gtk__block--dark {
+    margin-top: 0;
+  }
+  .gtk__block--dark {
+    margin-top: 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gtk__grid {
+    grid-template-columns: 1fr;
+  }
+  .gtk__head {
+    grid-template-columns: 1fr 120px;
+  }
+  .gtk__photo {
+    width: 120px;
+  }
+  .gtk__block--dark {
+    margin-top: 0;
+  }
+}

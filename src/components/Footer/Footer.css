@@ -1,0 +1,117 @@
+.foot {
+  position: relative;
+  background: var(--walnut);
+  color: var(--ivory);
+  padding-top: clamp(80px, 10vw, 140px);
+  overflow: hidden;
+}
+
+.foot__ridge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(40px, 6vw, 90px);
+  background: var(--ivory-deep);
+  -webkit-mask: var(--ridge) top / 100% 100% no-repeat;
+  mask: var(--ridge) top / 100% 100% no-repeat;
+  transform: scaleY(-1);
+}
+
+.foot__orn {
+  position: absolute;
+  left: -120px;
+  bottom: 40px;
+  width: 360px;
+  opacity: 0.1;
+}
+
+.foot__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+}
+
+.foot__badge {
+  width: clamp(220px, 26vw, 360px);
+}
+
+.foot__cols {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: end;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  font-size: 15px;
+}
+
+.foot__label {
+  font-size: 13px;
+  color: var(--taupe);
+  margin-bottom: 6px;
+}
+
+.foot__ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.foot__ig svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.foot__ig:hover {
+  color: var(--terracotta);
+}
+
+.foot__top {
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ivory);
+  transition: background 0.4s, color 0.4s;
+}
+
+.foot__top:hover {
+  background: var(--ivory);
+  color: var(--walnut);
+}
+
+.foot__big {
+  font-family: var(--font-display);
+  font-size: 18vw;
+  line-height: 0.8;
+  text-align: center;
+  margin-top: clamp(40px, 6vw, 80px);
+  color: var(--olive);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.foot__copy {
+  position: relative;
+  font-size: 12px;
+  color: var(--taupe);
+  padding-block: 18px;
+}
+
+@media (max-width: 900px) {
+  .foot__inner {
+    grid-template-columns: 1fr;
+  }
+  .foot__cols {
+    grid-template-columns: 1fr 1fr;
+    justify-content: start;
+  }
+  .foot__top {
+    justify-self: start;
+  }
+}

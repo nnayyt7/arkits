@@ -1,0 +1,67 @@
+.marquee {
+  position: relative;
+  padding-block: clamp(40px, 7vw, 90px);
+  overflow: hidden;
+  background: var(--ivory);
+}
+
+.marquee__row {
+  overflow: hidden;
+  padding-block: 14px;
+  white-space: nowrap;
+}
+
+.marquee__row--a {
+  background: var(--walnut);
+  color: var(--ivory);
+  transform: rotate(-2.4deg) scale(1.04);
+  position: relative;
+  z-index: 2;
+}
+
+.marquee__row--b {
+  background: var(--olive);
+  color: var(--ivory);
+  transform: rotate(2deg) scale(1.04);
+  margin-top: -18px;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+.marquee__set {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 0.5em;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.6vw, 64px);
+  line-height: 1.15;
+}
+
+.marquee__row--b .marquee__item {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(16px, 2vw, 24px);
+  color: var(--ivory-deep);
+}
+
+.marquee__star {
+  width: 0.55em;
+  height: 0.55em;
+  fill: var(--terracotta);
+  flex-shrink: 0;
+}
+
+.marquee__row--b .marquee__star {
+  fill: var(--ivory);
+  width: 0.8em;
+  height: 0.8em;
+}

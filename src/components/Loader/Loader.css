@@ -1,0 +1,45 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--walnut);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  clip-path: inset(0 0 0 0);
+}
+
+.loader__halo {
+  position: absolute;
+  width: min(70vw, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243, 233, 220, 0.55), rgba(243, 233, 220, 0) 65%);
+}
+
+.loader__logo {
+  position: relative;
+  width: min(38vw, 190px);
+}
+
+.loader__word {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 9vw, 84px);
+  line-height: 1.05;
+  color: var(--ivory);
+}
+
+.loader__word span {
+  display: inline-block;
+}
+
+.loader__sub {
+  position: relative;
+  color: var(--taupe);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}

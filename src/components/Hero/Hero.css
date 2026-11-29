@@ -1,0 +1,345 @@
+.hero {
+  position: relative;
+  min-height: max(100svh, 680px);
+  overflow: hidden;
+  background: linear-gradient(180deg, #c9b59c 0%, var(--ivory-deep) 60%, var(--ivory) 100%);
+  isolation: isolate;
+}
+
+.hero__photo {
+  position: absolute;
+  inset: 0 0 46% 0;
+  z-index: -2;
+  transform-origin: 50% 0;
+}
+
+.hero__photo picture {
+  display: block;
+  height: 100%;
+}
+
+.hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.hero__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* sedikit warna hangat supaya hijau foto menyatu dengan palet tanah */
+  background: linear-gradient(180deg, rgba(46, 31, 21, 0.35), rgba(46, 31, 21, 0.05) 45%, rgba(164, 143, 122, 0.55)), rgba(194, 97, 63, 0.12);
+  mix-blend-mode: multiply;
+}
+
+/* tanah cokelat-taupe di bawah foto, seperti di frame Meet ARKITS */
+.hero__ground {
+  position: absolute;
+  inset: 54% 0 0 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 70% at 12% 100%, rgba(194, 97, 63, 0.38), transparent 70%),
+    linear-gradient(180deg, #bba68d 0%, #d9c6ae 45%, var(--ivory) 100%);
+}
+
+.hero__rings {
+  position: absolute;
+  top: -110px;
+  right: -110px;
+  width: 340px;
+  aspect-ratio: 1;
+  z-index: -1;
+}
+
+.hero__rings span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--olive);
+}
+.hero__rings span:nth-child(2) {
+  inset: 17%;
+  background: var(--walnut);
+}
+.hero__rings span:nth-child(3) {
+  inset: 33%;
+  background: var(--taupe);
+}
+
+.hero__grid {
+  position: relative;
+  min-height: max(100svh, 680px);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 0.8fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  padding-top: 90px;
+  padding-bottom: 60px;
+}
+
+.hero__title {
+  position: relative;
+  align-self: center;
+  margin-top: 4vh;
+}
+
+.hero__title h1 {
+  font-size: clamp(72px, 10.5vw, 176px);
+  line-height: 0.86;
+}
+
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.hero__line > span {
+  display: block;
+}
+
+.hero__meet {
+  color: var(--ivory);
+  text-shadow: 0 6px 30px rgba(46, 31, 21, 0.35);
+  padding-left: 0.42em;
+}
+
+.hero__arkits {
+  color: var(--olive);
+}
+
+.hero__orchid {
+  position: absolute;
+  width: clamp(90px, 11vw, 170px);
+  left: -4%;
+  top: -42%;
+  filter: drop-shadow(0 14px 18px rgba(46, 31, 21, 0.35));
+}
+
+.hero__logo {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.hero__halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 135%;
+  aspect-ratio: 1;
+  translate: -50% -78%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 242, 0.95) 0%, rgba(243, 233, 220, 0.75) 35%, rgba(243, 233, 220, 0) 68%);
+  pointer-events: none;
+}
+
+.hero__logo img {
+  position: relative;
+  width: min(100%, 360px);
+  cursor: grab;
+  filter: drop-shadow(0 18px 30px rgba(74, 50, 35, 0.18));
+}
+
+.hero__intro {
+  position: relative;
+  max-width: 430px;
+  margin-top: 8px;
+}
+
+.hero__name {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 3.6vw, 56px);
+  line-height: 1;
+  color: var(--walnut);
+  margin-bottom: 8px;
+}
+
+.hero__intro p:last-child {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--terracotta);
+  font-weight: 600;
+}
+
+.hero__card {
+  position: relative;
+  align-self: center;
+  text-align: left;
+  padding: clamp(24px, 2.6vw, 40px);
+  min-height: 360px;
+  border-radius: 28px;
+  background: rgba(104, 111, 78, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.hero__card span {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 4.6vw, 78px);
+  line-height: 0.95;
+  color: var(--terracotta);
+  text-shadow: 0 2px 0 rgba(46, 31, 21, 0.15);
+}
+
+.hero__card small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ivory);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero__card small::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.5s var(--ease);
+}
+
+.hero__card:hover {
+  background: rgba(74, 50, 35, 0.72);
+}
+
+.hero__card:hover small::before {
+  width: 56px;
+}
+
+.hero__leaf {
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  width: clamp(240px, 30vw, 460px);
+  transform-origin: 70% 100%;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.hero__scroll {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--walnut);
+}
+
+.hero__scroll span {
+  width: 1px;
+  height: 36px;
+  background: var(--walnut);
+  transform-origin: top;
+  animation: drip 1.8s var(--ease) infinite;
+}
+
+@keyframes drip {
+  0% { transform: scaleY(0); }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@media (max-width: 1020px) {
+  .hero__rings {
+    width: 200px;
+    top: -80px;
+    right: -80px;
+  }
+  .hero__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero__card {
+    grid-column: 1 / -1;
+    min-height: 0;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  .hero__card span {
+    font-size: clamp(36px, 6vw, 56px);
+  }
+}
+
+@media (max-width: 680px) {
+  .hero__photo {
+    inset: 0 0 auto 0;
+    height: 430px;
+  }
+  .hero__ground {
+    inset: 410px 0 0 0;
+  }
+  .hero__grid {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 8px;
+    padding-top: 96px;
+  }
+  .hero__title {
+    margin-top: 0;
+    order: 2;
+  }
+  .hero__title h1 {
+    font-size: clamp(64px, 21vw, 110px);
+  }
+  .hero__orchid {
+    left: auto;
+    right: 0;
+    top: -10%;
+    width: 96px;
+  }
+  .hero__logo {
+    order: 1;
+    display: contents;
+  }
+  .hero__logo > img {
+    order: 1;
+    width: 210px;
+    justify-self: center;
+  }
+  .hero__halo {
+    top: 60px;
+    width: 300px !important;
+    translate: -50% 0;
+  }
+  .hero__meet {
+    text-shadow: 0 4px 24px rgba(46, 31, 21, 0.6);
+  }
+  .hero__intro {
+    order: 3;
+  }
+  .hero__halo {
+    width: 120%;
+  }
+  .hero__card {
+    order: 3;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 22px;
+    border-radius: 22px;
+  }
+  .hero__rings {
+    width: 200px;
+    top: -80px;
+    right: -80px;
+  }
+  .hero__leaf {
+    width: 200px;
+    right: -50px;
+    bottom: -40px;
+    opacity: 0.6;
+  }
+  .hero__scroll {
+    display: none;
+  }
+}
